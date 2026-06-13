@@ -1,0 +1,238 @@
+.login-wrapper {
+  min-height: 100vh;
+  background-color: var(--bg-color);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.login-nav-header {
+  padding: 16px 24px;
+}
+
+.back-btn {
+  color: var(--primary-color) !important;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+}
+
+.login-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px 80px 16px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 480px;
+  background: #ffffff !important;
+  border: 1px solid var(--border-color);
+  border-radius: 12px !important;
+  box-shadow: 0 15px 40px rgba(26, 46, 38, 0.06) !important;
+  overflow: hidden;
+  padding: 32px 24px;
+}
+
+.brand-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 24px;
+  padding: 0 !important;
+}
+
+.brand-logo {
+  font-size: 44px;
+  color: var(--accent-color);
+  margin-bottom: 12px;
+}
+
+.brand-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--primary-color) !important;
+  margin-bottom: 4px;
+}
+
+.brand-subtitle {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px;
+  color: var(--text-muted) !important;
+  letter-spacing: 0.5px;
+}
+
+.login-content {
+  padding: 0 !important;
+}
+
+.error-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #FDF2F2;
+  border: 1px solid #F8B4B4;
+  color: #9B1C1C;
+  padding: 12px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+  font-size: 13px;
+  
+  .error-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.auth-tabs {
+  margin-top: 16px;
+  
+  ::ng-deep .mat-mdc-tab-header {
+    margin-bottom: 24px;
+  }
+
+  ::ng-deep .mat-mdc-tab-labels {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+  }
+}
+
+.tab-body-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 8px 4px 4px 4px;
+}
+
+.tab-desc {
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin: 0 0 8px 0;
+  text-align: center;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.country-prefix {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.submit-btn {
+  height: 48px !important;
+  line-height: 48px !important;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 6px;
+}
+
+.btn-primary {
+  background: var(--primary-color) !important;
+  color: #ffffff !important;
+}
+
+.btn-accent {
+  background: linear-gradient(135deg, var(--accent-color) 0%, var(--accent-light) 100%) !important;
+  color: var(--primary-color) !important;
+  box-shadow: 0 4px 12px rgba(212, 175, 55, 0.2);
+}
+
+.otp-sent-alert {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #F3FAF7;
+  border: 1px solid #DEF7EC;
+  color: #03543F;
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  margin-bottom: 4px;
+  
+  .check-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+    color: #31C48D;
+  }
+}
+
+.otp-helper {
+  font-size: 11px;
+  color: var(--text-muted);
+  text-align: center;
+  margin-top: -4px;
+  margin-bottom: 8px;
+}
+
+.resend-btn {
+  color: var(--primary-color) !important;
+  font-size: 12px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  align-self: center;
+}
+
+/* Social Buttons */
+.social-buttons-grid {
+  gap: 12px;
+}
+
+.social-btn {
+  height: 46px !important;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-dark) !important;
+  border-color: var(--border-color) !important;
+  
+  &:hover {
+    background-color: var(--bg-color) !important;
+  }
+}
+
+.social-icon {
+  margin-right: 12px;
+  font-size: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+}
+
+.google-icon {
+  font-family: 'Playfair Display', serif;
+  font-weight: 900;
+  color: #DB4437;
+}
+
+.facebook-icon {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  color: #4267B2;
+}
+
+.apple-icon {
+  color: #000000;
+}

@@ -1,4 +1,118 @@
-/* You can add global styles to this file, and also import other style files */
+/* Global Wedding Theme Styles */
+@import "@angular/material/prebuilt-themes/indigo-pink.css";
 
-html, body { height: 100%; }
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+// Google Fonts imports
+@import url('https://fonts.googleapis.com/css2?family=Alex+Brush&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Dancing+Script:wght@400;700&family=Great+Vibes&family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600&family=Parisienne&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+:root {
+  --primary-color: #1A2E26;     // Deep Emerald Green
+  --primary-light: #2A453A;
+  --primary-dark: #0D1914;
+  --accent-color: #D4AF37;      // Gold
+  --accent-light: #E5C158;
+  --bg-color: #FDFBF7;          // Soft Warm Off-White
+  --text-dark: #222222;         // Charcoal Charcoal
+  --text-muted: #666666;
+  --border-color: #E2DDD5;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-dark);
+}
+
+// Custom Scrollbar
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-color);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-color);
+}
+
+// Override angular material components for wedding customization
+.mat-mdc-card {
+  background-color: #ffffff !important;
+  border: 1px solid var(--border-color);
+  border-radius: 12px !important;
+  box-shadow: 0 4px 20px rgba(26, 46, 38, 0.05) !important;
+}
+
+.mat-expansion-panel {
+  background: #ffffff !important;
+  border-radius: 8px !important;
+  border: 1px solid var(--border-color) !important;
+  box-shadow: none !important;
+  margin-bottom: 8px !important;
+}
+
+.mat-expansion-panel-header {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  color: var(--primary-color) !important;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
+  color: var(--bg-color);
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 1px solid transparent;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  
+  &:hover {
+    box-shadow: 0 4px 12px rgba(26, 46, 38, 0.2);
+    transform: translateY(-1px);
+    color: var(--accent-color);
+  }
+}
+
+.btn-accent {
+  background: linear-gradient(135deg, var(--accent-color) 0%, var(--accent-light) 100%);
+  color: var(--primary-color);
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  
+  &:hover {
+    box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+    transform: translateY(-1px);
+  }
+}
+
+.gold-gradient-border {
+  border: 2px solid;
+  border-image: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c) 1;
+}
+
+.text-gold {
+  color: var(--accent-color) !important;
+}
+
+.text-emerald {
+  color: var(--primary-color) !important;
+}

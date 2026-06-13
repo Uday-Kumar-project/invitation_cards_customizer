@@ -1,0 +1,53 @@
+<div class="gallery-container">
+  <div class="gallery-header">
+    <h1 class="gallery-title">Craft Your Perfect Invitation</h1>
+    <p class="gallery-subtitle">Select a premium, hand-crafted wedding template to begin personalizing your special day.</p>
+  </div>
+
+  <!-- Category Filter Chips -->
+  <div class="filter-section">
+    <mat-chip-listbox aria-label="Category Selection" (change)="onCategoryChange($event.value)">
+      <mat-chip-option value="All" selected>All Designs</mat-chip-option>
+      <mat-chip-option value="Traditional">Traditional</mat-chip-option>
+      <mat-chip-option value="Minimalist">Minimalist</mat-chip-option>
+      <mat-chip-option value="Floral">Floral</mat-chip-option>
+    </mat-chip-listbox>
+  </div>
+
+  <!-- Templates Grid -->
+  <div class="templates-grid">
+    <div class="template-card" 
+         *ngFor="let template of filteredTemplates" 
+         [style.background-color]="template.previewColor"
+         [style.background-image]="template.backgroundImage ? 'url(' + template.backgroundImage + ')' : 'none'"
+         style="background-size: cover; background-position: center; position: relative;">
+      
+      <!-- Design Mockup Visual Representation -->
+      <div class="mockup-content" 
+           [style.color]="template.textColor"
+           [style.background-color]="template.backgroundImage ? (template.id === 'modern-photo' ? 'rgba(0, 0, 0, 0.75)' : 'rgba(255, 242, 235, 0.85)') : 'transparent'">
+        <div class="mockup-border" [style.border-color]="template.textColor">
+          <span class="mockup-emblem">⚜</span>
+          <h3 class="mockup-names">
+            {{ getNamesForTemplate(template) }}
+          </h3>
+          <p class="mockup-tagline">WEDDING INVITATION</p>
+          <div class="mockup-divider" [style.background-color]="template.textColor"></div>
+          <p class="mockup-date">{{ getEventDateForTemplate(template) }}</p>
+          <p class="mockup-category-badge">{{ template.category }}</p>
+        </div>
+      </div>
+
+      <!-- Hover Overlay state -->
+      <div class="hover-overlay">
+        <div class="hover-content">
+          <h4 class="overlay-name">{{ template.name }}</h4>
+          <p class="overlay-desc">Fully customizable typography, layout colors, and user photo cropping.</p>
+          <button class="btn-accent cta-btn" (click)="customizeTemplate(template.id)">
+            Customize this Design
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

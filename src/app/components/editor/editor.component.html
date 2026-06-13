@@ -1,0 +1,347 @@
+<div class="editor-shell">
+  <!-- Top Action Bar -->
+  <div class="editor-header">
+    <div style="display: flex; align-items: center; gap: 8px;">
+      <button mat-button class="back-btn" (click)="goBack()">
+        <mat-icon>arrow_back</mat-icon> <span class="desktop-only">Gallery</span>
+      </button>
+      <span class="template-title">{{ activeTemplate?.name }}</span>
+    </div>
+    
+    <div class="action-buttons">
+      <button mat-icon-button (click)="undo()" [disabled]="historyStack.length <= 1" title="Undo">
+        <mat-icon>undo</mat-icon>
+      </button>
+      <button mat-icon-button (click)="redo()" [disabled]="redoStack.length === 0" title="Redo">
+        <mat-icon>redo</mat-icon>
+      </button>
+      <button mat-flat-button class="btn-primary-header" (click)="openMagicForm()" title="Edit Event Details">
+        <mat-icon>edit</mat-icon> <span class="desktop-only">Edit Details</span><span class="mobile-only">Details</span>
+      </button>
+      <button mat-flat-button class="btn-accent-header" (click)="onSaveDownload()">
+        <mat-icon>save_alt</mat-icon> <span class="desktop-only">Save & Download</span><span class="mobile-only">Save</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="editor-body">
+    <!-- Left Sidebar Controls / Bottom Drawer Sheet on Mobile -->
+    <aside class="sidebar-panel" [class.drawer-open]="activeMobileTab !== null && !isDesktop">
+      <!-- Drawer Drag Handle & Close for Mobile -->
+      <div class="drawer-header" *ngIf="!isDesktop">
+        <span class="drawer-title">{{ getMobileTabTitle() }}</span>
+        <button mat-icon-button class="drawer-close-btn" (click)="closeMobileDrawer()">
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+
+      <mat-accordion multi="true">
+        <!-- 1. Typography Panel -->
+        <mat-expansion-panel [expanded]="activeMobileTab === 'typography' || isDesktop" [class.mobile-hidden]="activeMobileTab !== 'typography' && !isDesktop">
+          <mat-expansion-panel-header>
+            <mat-panel-title>
+              <mat-icon class="panel-icon">format_size</mat-icon> Typography
+            </mat-panel-title>
+          </mat-expansion-panel-header>
+          
+          <div class="panel-content" *ngIf="selectedTextObject; else noTextSelected">
+            <!-- Font Dropdown -->
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Font Family</mat-label>
+              <mat-select [(value)]="selectedFontFamily" (selectionChange)="changeFontFamily($event.value)">
+                <mat-option value="Playfair Display" style="font-family: 'Playfair Display', serif;">Playfair Display (Elegant Serif)</mat-option>
+                <mat-option value="Great Vibes" style="font-family: 'Great Vibes', cursive;">Great Vibes (Classic Cursive)</mat-option>
+                <mat-option value="Cinzel" style="font-family: 'Cinzel', serif;">Cinzel (Royal Roman Serif)</mat-option>
+                <mat-option value="Alex Brush" style="font-family: 'Alex Brush', cursive;">Alex Brush (Graceful Script)</mat-option>
+                <mat-option value="Pinyon Script" style="font-family: 'Pinyon Script', cursive;">Pinyon Script (Formal Calligraphy)</mat-option>
+                <mat-option value="Parisienne" style="font-family: 'Parisienne', cursive;">Parisienne (Romantic Script)</mat-option>
+                <mat-option value="Bodoni Moda" style="font-family: 'Bodoni Moda', serif;">Bodoni Moda (Luxury Serif)</mat-option>
+                <mat-option value="Cormorant Garamond" style="font-family: 'Cormorant Garamond', serif;">Cormorant Garamond (Editorial Serif)</mat-option>
+                <mat-option value="Dancing Script" style="font-family: 'Dancing Script', cursive;">Dancing Script (Modern Calligraphy)</mat-option>
+                <mat-option value="Montserrat" style="font-family: 'Montserrat', sans-serif;">Montserrat (Minimalist Sans)</mat-option>
+              </mat-select>
+            </mat-form-field>
+
+            <!-- Font Size Slider -->
+            <div class="slider-container">
+              <span class="slider-label">Font Size ({{selectedFontSize}}px)</span>
+              <mat-slider min="10" max="200" step="1" class="full-width">
+                <input matSliderThumb [(ngModel)]="selectedFontSize" (input)="changeFontSize(selectedFontSize)">
+              </mat-slider>
+            </div>
+
+            <!-- Text Align Grid -->
+            <div class="align-container">
+              <span class="control-label">Alignment</span>
+              <mat-button-toggle-group [(ngModel)]="selectedTextAlign" (change)="changeTextAlign($event.value)" aria-label="Text Alignment">
+                <mat-button-toggle value="left"><mat-icon>format_align_left</mat-icon></mat-button-toggle>
+                <mat-button-toggle value="center"><mat-icon>format_align_center</mat-icon></mat-button-toggle>
+                <mat-button-toggle value="right"><mat-icon>format_align_right</mat-icon></mat-button-toggle>
+              </mat-button-toggle-group>
+            </div>
+
+            <!-- Text Color Picker -->
+            <div class="text-color-container" style="display: flex; align-items: center; justify-content: space-between; margin-top: 8px;">
+              <span class="control-label">Text Color</span>
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <span style="font-family: monospace; font-size: 14px; font-weight: 600; color: var(--text-dark); border: 1px solid var(--border-color); padding: 4px 8px; border-radius: 4px; background: var(--bg-color);">{{selectedTextColor | uppercase}}</span>
+                <input type="color" [value]="selectedTextColor" (input)="changeTextColor($event)" style="border: none; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; padding: 0; background: none; box-shadow: 0 2px 4px rgba(0,0,0,0.1); outline: none;">
+              </div>
+            </div>
+          </div>
+          <ng-template #noTextSelected>
+            <div class="no-selection-msg">
+              <mat-icon>info_outline</mat-icon>
+              <p>Select a text element on the canvas to customize its typography.</p>
+            </div>
+          </ng-template>
+        </mat-expansion-panel>
+
+        <!-- 2. Artwork Colors Panel -->
+        <mat-expansion-panel [expanded]="activeMobileTab === 'colors' || isDesktop" [class.mobile-hidden]="activeMobileTab !== 'colors' && !isDesktop">
+          <mat-expansion-panel-header>
+            <mat-panel-title>
+              <mat-icon class="panel-icon">palette</mat-icon> Artwork Colors
+            </mat-panel-title>
+          </mat-expansion-panel-header>
+          
+          <div class="panel-content">
+            <p class="section-desc">Select a color to apply to the active text layer, or to the template background if no layer is selected.</p>
+            <div class="color-palette">
+              <button 
+                *ngFor="let color of swatches" 
+                class="color-swatch" 
+                [style.background-color]="color"
+                [class.active-color]="color === activeColorSelection"
+                (click)="applyColorSwatch(color)"
+                [title]="color">
+              </button>
+            </div>
+          </div>
+        </mat-expansion-panel>
+
+        <!-- Background Styling Panel -->
+        <mat-expansion-panel [expanded]="activeMobileTab === 'background' || isDesktop" [class.mobile-hidden]="activeMobileTab !== 'background' && !isDesktop">
+          <mat-expansion-panel-header>
+            <mat-panel-title>
+              <mat-icon class="panel-icon">wallpaper</mat-icon> Background Styling
+            </mat-panel-title>
+          </mat-expansion-panel-header>
+          
+          <div class="panel-content">
+            <!-- Upload Background Image if none is selected -->
+            <div class="upload-container" *ngIf="!selectedBgImage">
+              <label for="bgImageUpload" class="upload-label">
+                <mat-icon class="upload-icon">cloud_upload</mat-icon>
+                <span>Upload Custom Background</span>
+                <span class="upload-sub">Supports PNG, JPG (replaces current bg)</span>
+              </label>
+              <input type="file" id="bgImageUpload" class="hidden-input" (change)="onBgFileSelected($event)" accept="image/*">
+            </div>
+
+            <!-- Active Background Image Details and Action -->
+            <div class="active-bg-container" *ngIf="selectedBgImage" style="display: flex; align-items: center; justify-content: space-between; padding: 12px; background: var(--bg-color); border-radius: 8px; border: 1px solid var(--border-color);">
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <mat-icon style="color: var(--primary-color);">wallpaper</mat-icon>
+                <div style="display: flex; flex-direction: column;">
+                  <span style="font-weight: 500; font-size: 13px; color: var(--text-dark);">Custom Background</span>
+                  <span style="font-size: 11px; color: var(--text-muted);">Active Layer</span>
+                </div>
+              </div>
+              <button mat-icon-button color="warn" (click)="removeBgImage()" title="Remove Background">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </div>
+
+            <!-- Background Image Opacity Slider -->
+            <div class="slider-container" *ngIf="selectedBgImage">
+              <span class="slider-label">Background Opacity ({{bgOpacity}}%)</span>
+              <mat-slider min="0" max="100" step="1" class="full-width">
+                <input matSliderThumb [(ngModel)]="bgOpacity" (input)="changeBgOpacity(bgOpacity)">
+              </mat-slider>
+            </div>
+          </div>
+        </mat-expansion-panel>
+
+        <!-- 3. Image Tools Panel -->
+        <mat-expansion-panel [expanded]="activeMobileTab === 'photos' || isDesktop" [class.mobile-hidden]="activeMobileTab !== 'photos' && !isDesktop">
+          <mat-expansion-panel-header>
+            <mat-panel-title>
+              <mat-icon class="panel-icon">photo_camera</mat-icon> Image Tools
+            </mat-panel-title>
+          </mat-expansion-panel-header>
+          
+          <div class="panel-content">
+            <!-- List of Uploaded Photos -->
+            <div *ngIf="uploadedPhotos.length > 0 && !imageChangedEvent" class="uploaded-photos-list" style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px;">
+              <span class="control-label" style="font-size: 12px; font-weight: 600; color: var(--primary-color);">Uploaded Photos ({{uploadedPhotos.length}})</span>
+              
+              <div *ngFor="let photo of uploadedPhotos" 
+                   class="photo-list-item" 
+                   [class.selected-photo-item]="selectedImageObject === photo.object"
+                   (click)="selectPhotoOnCanvas(photo.object)"
+                   style="display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; background: var(--bg-color); border-radius: 8px; border: 1px solid var(--border-color); cursor: pointer; transition: all 0.2s ease;">
+                
+                <div style="display: flex; align-items: center; gap: 10px;">
+                  <img [src]="photo.thumbnail" style="width: 40px; height: 40px; object-fit: cover; border-radius: 4px; border: 1px solid var(--border-color);" alt="Thumbnail">
+                  <div style="display: flex; flex-direction: column;">
+                    <span style="font-weight: 500; font-size: 13px; color: var(--text-dark);">{{ photo.name }}</span>
+                    <span style="font-size: 11px; color: var(--text-muted);">Click to select</span>
+                  </div>
+                </div>
+                
+                <button mat-icon-button color="warn" (click)="$event.stopPropagation(); removePhotoObject(photo.object)" title="Delete Photo">
+                  <mat-icon>delete</mat-icon>
+                </button>
+              </div>
+            </div>
+
+            <!-- Resize / Scale Slider for selected photo -->
+            <div *ngIf="selectedImageObject && !imageChangedEvent" class="active-photo-card" style="display: flex; flex-direction: column; gap: 8px; padding: 12px; background: var(--bg-color); border-radius: 8px; border: 1px solid var(--border-color); margin-bottom: 12px;">
+              <div class="slider-container" style="margin-top: 0;">
+                <span class="slider-label" style="font-weight: 500;">Photo Scale ({{imageScale}}%)</span>
+                <mat-slider min="10" max="250" step="1" class="full-width">
+                  <input matSliderThumb [(ngModel)]="imageScale" (input)="changeImageScale(imageScale)">
+                </mat-slider>
+              </div>
+            </div>
+            
+            <p *ngIf="hasUserPhoto && !selectedImageObject && !imageChangedEvent" style="font-size: 11px; color: var(--text-muted); margin: 0 0 12px 0; text-align: center;">
+              Select a photo on the canvas or from the list to scale or edit it.
+            </p>
+
+            <!-- Crop Mode Selector (only when image is uploaded and being edited) -->
+            <div *ngIf="imageChangedEvent" class="crop-mode-toggle" style="margin-bottom: 16px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px;">
+              <span class="control-label" style="font-size: 12px; font-weight: 500;">Select Crop Mode</span>
+              <mat-button-toggle-group [(ngModel)]="cropMode" (change)="changeCropMode($event.value)" aria-label="Crop Mode">
+                <mat-button-toggle value="rect">Box / Circle</mat-button-toggle>
+                <mat-button-toggle value="freeform">Lasso / Outline</mat-button-toggle>
+              </mat-button-toggle-group>
+
+              <!-- AI Auto Segment Button -->
+              <button mat-stroked-button color="accent" 
+                      [disabled]="isSegmenting"
+                      style="margin-top: 8px; width: 100%; border-color: var(--accent-color); color: var(--primary-color); font-weight: 600;"
+                      (click)="extractHumanAI()">
+                <mat-icon style="color: var(--accent-color); margin-right: 4px;">psychology</mat-icon>
+                <span>{{ isSegmenting ? 'AI Segmenting...' : 'AI Auto-Extract Person' }}</span>
+              </button>
+
+              <!-- AI & Lasso Outline Options -->
+              <div class="ai-outline-options" style="width: 100%; display: flex; flex-direction: column; gap: 8px; margin-top: 12px; padding: 12px; background: var(--bg-color); border-radius: 8px; border: 1px solid var(--border-color); text-align: left; box-sizing: border-box;">
+                <div style="display: flex; align-items: center; justify-content: space-between;">
+                  <span class="slider-label" style="font-size: 12px; font-weight: 600; color: var(--primary-color);">Add Solid Outline (Sticker)</span>
+                  <mat-slide-toggle [(ngModel)]="addAiOutline"></mat-slide-toggle>
+                </div>
+                
+                <div *ngIf="addAiOutline" style="display: flex; flex-direction: column; gap: 8px; margin-top: 4px;">
+                  <!-- Color Picker -->
+                  <div style="display: flex; align-items: center; justify-content: space-between;">
+                    <span class="slider-label" style="font-size: 11px; color: var(--text-muted);">Outline Color</span>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                      <span style="font-family: monospace; font-size: 11px; color: var(--text-dark);">{{aiOutlineColor | uppercase}}</span>
+                      <input type="color" [(ngModel)]="aiOutlineColor" style="border: none; width: 24px; height: 24px; border-radius: 50%; cursor: pointer; padding: 0; background: none; box-shadow: 0 1px 3px rgba(0,0,0,0.1); outline: none;">
+                    </div>
+                  </div>
+                  
+                  <!-- Width Slider -->
+                  <div class="slider-container" style="gap: 2px;">
+                    <span class="slider-label" style="font-size: 11px; color: var(--text-muted);">Outline Width ({{aiOutlineWidth}}px)</span>
+                    <mat-slider min="2" max="30" step="1" class="full-width">
+                      <input matSliderThumb [(ngModel)]="aiOutlineWidth">
+                    </mat-slider>
+                  </div>
+                  
+                  <span style="font-size: 10px; color: var(--text-muted); line-height: 1.2;">* Outline is applied when using Lasso or AI Auto-Extract.</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- File Input Container -->
+            <div class="upload-container" *ngIf="!imageChangedEvent">
+              <label for="imageUpload" class="upload-label">
+                <mat-icon class="upload-icon">cloud_upload</mat-icon>
+                <span>Upload Wedding Photo</span>
+                <span class="upload-sub">Supports PNG, JPG</span>
+              </label>
+              <input type="file" id="imageUpload" class="hidden-input" (change)="onFileSelected($event)" accept="image/*">
+            </div>
+
+            <!-- Cropper Wrapper for Standard Box/Circle Crop -->
+            <div class="cropper-wrapper" *ngIf="imageChangedEvent && cropMode === 'rect'">
+              <!-- Circular / Round Crop Option -->
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; padding: 0 4px;">
+                <span class="slider-label" style="font-size: 13px;">Circular / Round Crop</span>
+                <mat-slide-toggle [(ngModel)]="roundCropper"></mat-slide-toggle>
+              </div>
+
+              <image-cropper
+                [imageChangedEvent]="imageChangedEvent"
+                [maintainAspectRatio]="!roundCropper"
+                [aspectRatio]="roundCropper ? 1 : 3 / 2"
+                [roundCropper]="roundCropper"
+                format="png"
+                (imageCropped)="imageCropped($event)"
+              ></image-cropper>
+              
+              <div class="cropper-actions" style="margin-top: 12px;">
+                <button mat-button color="warn" (click)="cancelCrop()">Cancel</button>
+                <button mat-flat-button class="btn-accent-crop" (click)="applyCroppedImage()">Apply Photo</button>
+              </div>
+            </div>
+
+            <!-- Freeform Lasso Canvas Cropper -->
+            <div class="cropper-wrapper" *ngIf="imageChangedEvent && cropMode === 'freeform'">
+              <p style="font-size: 11px; color: var(--text-muted); margin-bottom: 12px; text-align: center; line-height: 1.4;">
+                Draw an outline around the subject using your mouse or finger, then click Apply.
+              </p>
+              
+              <div style="position: relative; display: inline-block; border: 1px solid var(--border-color); border-radius: 8px; overflow: hidden; background: #222222; max-width: 100%; box-shadow: inset 0 2px 8px rgba(0,0,0,0.2);">
+                <canvas #freeformCanvas 
+                        style="display: block; cursor: crosshair;"
+                        (mousedown)="startDrawing($event)" 
+                        (mousemove)="draw($event)" 
+                        (mouseup)="endDrawing()" 
+                        (touchstart)="startDrawingMobile($event)" 
+                        (touchmove)="drawMobile($event)" 
+                        (touchend)="endDrawing()"></canvas>
+              </div>
+              
+              <div class="cropper-actions" style="margin-top: 16px;">
+                <button mat-button color="warn" (click)="cancelCrop()">Cancel</button>
+                <button mat-flat-button class="btn-accent-crop" [disabled]="drawingPoints.length < 3" (click)="applyCroppedImage()">Apply Photo</button>
+              </div>
+            </div>
+          </div>
+        </mat-expansion-panel>
+      </mat-accordion>
+    </aside>
+
+    <!-- Right Side Canvas Workspace -->
+    <main class="canvas-workspace" #canvasContainer>
+      <div class="canvas-border-wrapper">
+        <canvas id="weddingCanvas"></canvas>
+      </div>
+    </main>
+  </div>
+
+  <!-- Mobile Style Options Bar -->
+  <div class="mobile-style-bar" *ngIf="!isDesktop">
+    <button class="style-tab-btn" [class.active]="activeMobileTab === 'typography'" (click)="toggleMobileTab('typography')">
+      <mat-icon>format_size</mat-icon>
+      <span>Text</span>
+    </button>
+    <button class="style-tab-btn" [class.active]="activeMobileTab === 'colors'" (click)="toggleMobileTab('colors')">
+      <mat-icon>palette</mat-icon>
+      <span>Colors</span>
+    </button>
+    <button class="style-tab-btn" [class.active]="activeMobileTab === 'background'" (click)="toggleMobileTab('background')">
+      <mat-icon>wallpaper</mat-icon>
+      <span>Background</span>
+    </button>
+    <button class="style-tab-btn" [class.active]="activeMobileTab === 'photos'" (click)="toggleMobileTab('photos')">
+      <mat-icon>photo_camera</mat-icon>
+      <span>Photo</span>
+    </button>
+  </div>
+</div>

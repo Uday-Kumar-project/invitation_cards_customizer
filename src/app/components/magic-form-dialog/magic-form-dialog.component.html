@@ -1,0 +1,41 @@
+<div class="dialog-container">
+  <div class="dialog-header">
+    <span class="gold-emblem">⚜</span>
+    <h2 class="dialog-title">Personalize Your Invitation</h2>
+    <p class="dialog-subtitle">Fill in the details below to instantly generate your invitation preview.</p>
+  </div>
+
+  <form [formGroup]="weddingForm" (ngSubmit)="onSubmit()" class="wedding-form">
+    <div class="form-row">
+      <mat-form-field appearance="outline" class="form-field">
+        <mat-label>Bride's First Name</mat-label>
+        <input matInput formControlName="brideName" placeholder="e.g. Sophia">
+        <mat-error *ngIf="weddingForm.get('brideName')?.hasError('required')">Required</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="form-field">
+        <mat-label>Groom's First Name</mat-label>
+        <input matInput formControlName="groomName" placeholder="e.g. Julian">
+        <mat-error *ngIf="weddingForm.get('groomName')?.hasError('required')">Required</mat-error>
+      </mat-form-field>
+    </div>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Event Date & Time</mat-label>
+      <input matInput formControlName="eventDate" placeholder="e.g. SUNDAY, NOVEMBER 15, 2026">
+      <mat-error *ngIf="weddingForm.get('eventDate')?.hasError('required')">Required</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Venue Location</mat-label>
+      <textarea matInput formControlName="eventVenue" placeholder="e.g. THE GARDEN PAVILION, CHICAGO, IL" rows="3"></textarea>
+      <mat-error *ngIf="weddingForm.get('eventVenue')?.hasError('required')">Required</mat-error>
+    </mat-form-field>
+
+    <div class="dialog-actions">
+      <button type="submit" class="btn-accent full-width submit-btn" [disabled]="weddingForm.invalid">
+        Generate Invitation Preview
+      </button>
+    </div>
+  </form>
+</div>

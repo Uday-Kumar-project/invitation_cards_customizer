@@ -1,0 +1,73 @@
+<div class="paywall-grid">
+  <!-- Left Side Mockup Invitation Preview -->
+  <div class="mockup-side" [style.background-color]="data?.template?.backgroundColor || '#1A2E26'">
+    <div class="mockup-card" [style.border-color]="data?.template?.textColor || '#D4AF37'">
+      <span class="emblem" [style.color]="data?.template?.textColor || '#D4AF37'">⚜</span>
+      <h3 class="preview-title" [style.color]="data?.template?.textColor || '#D4AF37'">
+        {{ data?.formData?.brideName || 'Bride' }} & {{ data?.formData?.groomName || 'Groom' }}
+      </h3>
+      <p class="preview-tagline" [style.color]="data?.template?.textColor || '#D4AF37'">OUR WEDDING DAY</p>
+      <div class="preview-divider" [style.background-color]="data?.template?.textColor || '#D4AF37'"></div>
+      <p class="preview-text" [style.color]="data?.template?.textColor || '#D4AF37'">
+        {{ data?.formData?.eventDate || 'Save the Date' }}
+      </p>
+      <div class="badge-premium">High Resolution (300 DPI) Ready</div>
+    </div>
+  </div>
+
+  <!-- Right Side Registration & Checkout -->
+  <div class="checkout-side">
+    <button mat-icon-button class="close-btn" (click)="close()">
+      <mat-icon>close</mat-icon>
+    </button>
+
+    <h2 class="title">Unlock Your Invitation</h2>
+    <p class="subtitle">Create a free account and complete checkout to download high-resolution PDF print-ready assets.</p>
+
+    <!-- Account Form -->
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="form-container">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Full Name</mat-label>
+        <input matInput formControlName="name" placeholder="e.g. John Doe">
+        <mat-error *ngIf="registerForm.get('name')?.hasError('required')">Required</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Email Address</mat-label>
+        <input matInput formControlName="email" type="email" placeholder="e.g. john@example.com">
+        <mat-error *ngIf="registerForm.get('email')?.hasError('required')">Required</mat-error>
+        <mat-error *ngIf="registerForm.get('email')?.hasError('email')">Invalid email</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Password</mat-label>
+        <input matInput formControlName="password" type="password" placeholder="Min 6 characters">
+        <mat-error *ngIf="registerForm.get('password')?.hasError('required')">Required</mat-error>
+        <mat-error *ngIf="registerForm.get('password')?.hasError('minlength')">Too short</mat-error>
+      </mat-form-field>
+
+      <!-- Payment Options Mockup -->
+      <div class="payment-section">
+        <p class="payment-title">Payment Method (Mock Integration)</p>
+        <div class="payment-cards">
+          <div class="payment-card active">
+            <mat-icon class="payment-icon">credit_card</mat-icon>
+            <span>Stripe / Cards</span>
+          </div>
+          <div class="payment-card">
+            <mat-icon class="payment-icon">qr_code</mat-icon>
+            <span>Razorpay UPI</span>
+          </div>
+        </div>
+        <div class="price-info">
+          <span class="price-label">Lifetime Invitation License:</span>
+          <span class="price-value">$9.99</span>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-accent unlock-btn" [disabled]="registerForm.invalid">
+        Pay & Download High-Res
+      </button>
+    </form>
+  </div>
+</div>

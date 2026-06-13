@@ -1,0 +1,120 @@
+<div class="login-wrapper">
+  <!-- Back button -->
+  <div class="login-nav-header">
+    <button mat-button class="back-btn" (click)="goBack()">
+      <mat-icon>arrow_back</mat-icon> Back to Gallery
+    </button>
+  </div>
+
+  <div class="login-container">
+    <mat-card class="login-card">
+      <mat-card-header class="brand-header">
+        <div class="brand-logo">⚜</div>
+        <mat-card-title class="brand-title">Elysian Invites</mat-card-title>
+        <mat-card-subtitle class="brand-subtitle">Crafting special moments elegantly</mat-card-subtitle>
+      </mat-card-header>
+
+      <mat-card-content class="login-content">
+        <!-- Error Message display -->
+        <div class="error-banner" *ngIf="errorMessage">
+          <mat-icon class="error-icon">error_outline</mat-icon>
+          <span>{{ errorMessage }}</span>
+        </div>
+
+        <mat-tab-group mat-stretch-tabs="false" mat-align-tabs="center" class="auth-tabs">
+          <!-- 1. Phone OTP Login -->
+          <mat-tab label="Phone">
+            <div class="tab-body-container">
+              <p class="tab-desc">Log in instantly using your mobile number for a secure passwordless checkout.</p>
+              
+              <!-- Phone Input Field -->
+              <div class="form-group" *ngIf="!otpSent">
+                <mat-form-field appearance="outline" class="full-width">
+                  <mat-label>Mobile Number</mat-label>
+                  <span matPrefix class="country-prefix">+91 &nbsp;</span>
+                  <input matInput type="tel" [(ngModel)]="phoneNumber" placeholder="98765 43210" name="phone">
+                  <mat-icon matSuffix>phone</mat-icon>
+                </mat-form-field>
+
+                <button mat-flat-button class="btn-primary full-width submit-btn" (click)="sendOtp()">
+                  Send Verification OTP
+                </button>
+              </div>
+
+              <!-- OTP Code Input Field -->
+              <div class="form-group" *ngIf="otpSent">
+                <div class="otp-sent-alert">
+                  <mat-icon class="check-icon">check_circle_outline</mat-icon>
+                  <span>Verification code sent to +91 {{ phoneNumber }}</span>
+                </div>
+
+                <mat-form-field appearance="outline" class="full-width">
+                  <mat-label>6-Digit OTP</mat-label>
+                  <input matInput type="text" maxlength="6" [(ngModel)]="otpCode" placeholder="Enter 123456" name="otp">
+                  <mat-icon matSuffix>lock</mat-icon>
+                </mat-form-field>
+                
+                <span class="otp-helper">Enter demo code <strong>123456</strong> to proceed.</span>
+
+                <button mat-flat-button class="btn-accent full-width submit-btn" [disabled]="isVerifyingOtp" (click)="verifyOtp()">
+                  {{ isVerifyingOtp ? 'Verifying OTP...' : 'Verify & Log In' }}
+                </button>
+                
+                <button mat-button class="resend-btn" (click)="otpSent = false">
+                  Change Phone Number
+                </button>
+              </div>
+            </div>
+          </mat-tab>
+
+          <!-- 2. Social Logins -->
+          <mat-tab label="OAuth / Social">
+            <div class="tab-body-container social-buttons-grid">
+              <p class="tab-desc">Log in instantly using secure social authentication providers.</p>
+              
+              <button mat-stroked-button class="social-btn google-btn" (click)="loginWithSocial('Google')">
+                <span class="social-icon google-icon">G</span>
+                <span>Continue with Google</span>
+              </button>
+              
+              <button mat-stroked-button class="social-btn facebook-btn" (click)="loginWithSocial('Facebook')">
+                <span class="social-icon facebook-icon">f</span>
+                <span>Continue with Facebook</span>
+              </button>
+
+              <button mat-stroked-button class="social-btn apple-btn" (click)="loginWithSocial('Apple')">
+                <mat-icon class="social-icon apple-icon">apple</mat-icon>
+                <span>Continue with Apple</span>
+              </button>
+            </div>
+          </mat-tab>
+
+          <!-- 3. Email Password -->
+          <mat-tab label="Email">
+            <div class="tab-body-container">
+              <p class="tab-desc">Log in using your registered email and account password.</p>
+              
+              <div class="form-group">
+                <mat-form-field appearance="outline" class="full-width">
+                  <mat-label>Email Address</mat-label>
+                  <input matInput type="email" [(ngModel)]="email" placeholder="example@email.com" name="email">
+                  <mat-icon matSuffix>email</mat-icon>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="full-width">
+                  <mat-label>Password</mat-label>
+                  <input matInput type="password" [(ngModel)]="password" name="password">
+                  <mat-icon matSuffix>vpn_key</mat-icon>
+                </mat-form-field>
+
+                <button mat-flat-button class="btn-primary full-width submit-btn" (click)="loginWithEmail()">
+                  Log In with Password
+                </button>
+              </div>
+            </div>
+          </mat-tab>
+        </mat-tab-group>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

@@ -1,0 +1,38 @@
+<mat-toolbar class="navbar">
+  <div class="logo-container" routerLink="/templates">
+    <span class="logo-gold-icon">⚜</span>
+    <span class="brand-title">Elysian <span class="accent-gold">Invites</span></span>
+  </div>
+  <div class="nav-links">
+    <a routerLink="/templates" routerLinkActive="active-link" class="nav-item">Templates</a>
+  </div>
+  <div class="spacer"></div>
+  <div class="user-controls">
+    <!-- If logged in, show profile dropdown menu -->
+    <ng-container *ngIf="isLoggedIn; else loginBtn">
+      <button mat-icon-button [matMenuTriggerFor]="profileMenu" class="profile-btn" aria-label="User profile">
+        <mat-icon>account_circle</mat-icon>
+      </button>
+      <span class="user-name">{{ currentUser?.name }}</span>
+      
+      <mat-menu #profileMenu="matMenu">
+        <button mat-menu-item disabled style="opacity: 0.8;">
+          <mat-icon>person</mat-icon>
+          <span>{{ currentUser?.email || currentUser?.phone }}</span>
+        </button>
+        <button mat-menu-item (click)="onLogout()">
+          <mat-icon>exit_to_app</mat-icon>
+          <span>Logout</span>
+        </button>
+      </mat-menu>
+    </ng-container>
+    
+    <!-- If not logged in, show Login CTA -->
+    <ng-template #loginBtn>
+      <button mat-button class="login-nav-btn" (click)="onLogin()">
+        <mat-icon>login</mat-icon> Login
+      </button>
+    </ng-template>
+  </div>
+</mat-toolbar>
+
